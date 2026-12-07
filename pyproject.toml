@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "artmd"
+version = "1.0.0"
+description = "ArtMD — Structured Visual Prompt Dictionary (12 Domains, 142 Atomic Keys) & Deterministic Image-Gen Compiler"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "子杉" }
+]
+keywords = ["prompt-engineering", "image-generation", "markdown-spec", "ecommerce", "aigc", "visual-dictionary"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Graphics",
+]
+
+[project.scripts]
+artmd = "artmd.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["artmd*"]

@@ -1,0 +1,450 @@
+{
+  "spec": "ArtMD",
+  "version": "1.0",
+  "branch": "material",
+  "domain_count": 7,
+  "field_count": 57,
+  "domains": [
+    {
+      "domain": "canvas",
+      "title": "1. 画幅与构图锁",
+      "fields": [
+        {
+          "id": "canvas.composition_rule",
+          "key": "composition_rule",
+          "label": "构图法则",
+          "entity": "",
+          "options": "三分法 / 中心对称 / 对角线构图 / 黄金螺旋 / 框架构图 / 引导线构图"
+        },
+        {
+          "id": "canvas.symmetry",
+          "key": "symmetry",
+          "label": "对称与平衡",
+          "entity": "",
+          "options": "严格对称 / 局部平衡 / 偏心不对称留白"
+        },
+        {
+          "id": "canvas.visual_weight",
+          "key": "visual_weight",
+          "label": "视觉重心",
+          "entity": "",
+          "options": "左上 / 正中 / 右中 / 右下偏心 / 对角双重心"
+        },
+        {
+          "id": "canvas.subject_area_pct",
+          "key": "subject_area_pct",
+          "label": "主体画面占比",
+          "entity": "",
+          "options": "紧凑 10%-20% / 标准 25%-40% / 大特写 55%-80%"
+        }
+      ]
+    },
+    {
+      "domain": "camera",
+      "title": "2. 镜头与光学锁",
+      "fields": [
+        {
+          "id": "camera.shot_scale",
+          "key": "shot_scale",
+          "label": "景别",
+          "entity": "",
+          "options": "微距极近特写 / 紧致特写 / 近景胸像 / 半身中景 / 全身全景 / 远景"
+        },
+        {
+          "id": "camera.camera_pitch",
+          "key": "camera_pitch",
+          "label": "机位俯仰角",
+          "entity": "",
+          "options": "平视 0-10° / 略高 15-30° / 高机位俯拍 35-50° / 大俯拍 55-75° / 纯顶视 85-90° / 仰拍 -15°"
+        },
+        {
+          "id": "camera.camera_yaw",
+          "key": "camera_yaw",
+          "label": "机位水平角",
+          "entity": "",
+          "options": "正正面 / 前斜 30° / 45° 三分之四侧面 / 90° 纯侧面 / 背面斜侧"
+        },
+        {
+          "id": "camera.camera_height",
+          "key": "camera_height",
+          "label": "机位高度",
+          "entity": "",
+          "options": "贴地低机位 / 桌面齐平 / 眼平高度 / 站立俯视 / 高空俯拍"
+        },
+        {
+          "id": "camera.lens_focal",
+          "key": "lens_focal",
+          "label": "镜头焦段",
+          "entity": "",
+          "options": "24mm 广角 / 35mm 人文 / 50mm 标准 / 85mm 人像 / 100mm 微距 / 135mm 长焦压缩"
+        },
+        {
+          "id": "camera.perspective_distortion",
+          "key": "perspective_distortion",
+          "label": "透视与畸变",
+          "entity": "",
+          "options": "自然无畸变 / 轻微广角张力 / 近似正交等距轴测"
+        },
+        {
+          "id": "camera.aperture_dof",
+          "key": "aperture_dof",
+          "label": "光圈与景深",
+          "entity": "",
+          "options": "浅景深 f/1.8-2.8 / 中等景深 f/4-5.6 / 深景深全景清晰 f/8-11"
+        },
+        {
+          "id": "camera.focus_plane",
+          "key": "focus_plane",
+          "label": "焦点平面",
+          "entity": "",
+          "options": "锁定在 {{product}} 正面 / 锁定在人物眼神与手部接触点 / 锁定在 [M1] 表面纹理"
+        },
+        {
+          "id": "camera.foreground_blur",
+          "key": "foreground_blur",
+          "label": "前景虚化",
+          "entity": "",
+          "options": "无前景遮挡 / 轻微柔焦 / 明显前景虚化框"
+        },
+        {
+          "id": "camera.background_blur",
+          "key": "background_blur",
+          "label": "背景虚化",
+          "entity": "",
+          "options": "清晰可辨 / 柔和自然虚化 / 奶油级大光斑散景"
+        },
+        {
+          "id": "camera.bokeh_shape",
+          "key": "bokeh_shape",
+          "label": "光斑形态",
+          "entity": "",
+          "options": "无光斑 / 圆形柔和光斑 / 椭圆形电影光斑"
+        },
+        {
+          "id": "camera.motion_blur",
+          "key": "motion_blur",
+          "label": "动态模糊",
+          "entity": "",
+          "options": "高速快门完全凝固 / 轻微运动拖影"
+        }
+      ]
+    },
+    {
+      "domain": "objects",
+      "title": "4. 物品本体与场景阵列锁",
+      "fields": [
+        {
+          "id": "objects.subject_placement",
+          "key": "subject_placement",
+          "label": "落位与占比",
+          "entity": "[O1] 核心主体",
+          "options": "{{product}} 或 {{subject}} 在画面中的精确坐标与占比"
+        },
+        {
+          "id": "objects.carrier_fit",
+          "key": "carrier_fit",
+          "label": "材质载体贴合",
+          "entity": "[O1] 核心主体",
+          "options": "材质纹理随 {{subject}} 曲面法线自然连续流动"
+        }
+      ]
+    },
+    {
+      "domain": "relations",
+      "title": "6. 人-物-景交互与物理关系锁",
+      "fields": [
+        {
+          "id": "relations.surface_contact",
+          "key": "surface_contact",
+          "label": "载体接触阴影与倒影",
+          "entity": "",
+          "options": "底面贴合支撑面，带真实 AO 接触阴影或微弱镜面反射"
+        }
+      ]
+    },
+    {
+      "domain": "material",
+      "title": "10. 材质本体与微观表面锁",
+      "fields": [
+        {
+          "id": "material.category",
+          "key": "category",
+          "label": "材质分类",
+          "entity": "[M1] 核心材质本体",
+          "options": "金属材质 / 玻璃与透明体 / 陶瓷与釉面 / 织物与皮革 / 木材与石材 / 复合材质"
+        },
+        {
+          "id": "material.base_material",
+          "key": "base_material",
+          "label": "基底材料",
+          "entity": "[M1] 核心材质本体",
+          "options": "阳极氧化铝 / 喷砂黑塑料 / 哑光粗陶 / 拉丝不锈钢 / 磨砂玻璃 / 天然橡木 / 编织亚麻"
+        },
+        {
+          "id": "material.micro_texture",
+          "key": "micro_texture",
+          "label": "微观纹理类型",
+          "entity": "[M1] 核心材质本体",
+          "options": "细密发丝拉丝 / 微颗粒磨砂 / 荔枝纹皮革 / 清晰木纹导管 / 织物经纬交错"
+        },
+        {
+          "id": "material.texture_scale",
+          "key": "texture_scale",
+          "label": "纹理尺度与频次",
+          "entity": "[M1] 核心材质本体",
+          "options": "超细微米级 / 细腻均匀 / 粗犷明显肌理"
+        },
+        {
+          "id": "material.roughness",
+          "key": "roughness",
+          "label": "表面粗糙度",
+          "entity": "[M1] 核心材质本体",
+          "options": "镜面极光滑 0.05 / 半哑缎面 0.3 / 哑光磨砂 0.65 / 粗糙质感 0.85"
+        },
+        {
+          "id": "material.clearcoat_gloss",
+          "key": "clearcoat_gloss",
+          "label": "光泽与清漆层",
+          "entity": "[M1] 核心材质本体",
+          "options": "无清漆纯哑光 / 柔润缎面光泽 / 高光釉面透明清漆"
+        },
+        {
+          "id": "material.metallic",
+          "key": "metallic",
+          "label": "金属度",
+          "entity": "[M1] 核心材质本体",
+          "options": "纯非金属 0.0 / 半金属珠光 0.4 / 纯金属导体 1.0"
+        },
+        {
+          "id": "material.anisotropy",
+          "key": "anisotropy",
+          "label": "各向异性与拉丝方向",
+          "entity": "[M1] 核心材质本体",
+          "options": "无方向性 / 线性单向拉丝 / 同心圆旋纹高光"
+        },
+        {
+          "id": "material.translucency",
+          "key": "translucency",
+          "label": "透光与折射特性",
+          "entity": "[M1] 核心材质本体",
+          "options": "完全不透明 / 半透明磨砂漫透 / 高透折射玻璃 / 次表面散射"
+        },
+        {
+          "id": "material.imperfections",
+          "key": "imperfections",
+          "label": "真实微瑕疵",
+          "entity": "[M1] 核心材质本体",
+          "options": "极净无瑕 / 轻微自然织物绒毛 / 细微冷凝水珠 / 真实手工微起伏"
+        },
+        {
+          "id": "material.edge_bevel",
+          "key": "edge_bevel",
+          "label": "边缘倒角与工艺",
+          "entity": "[M1] 核心材质本体",
+          "options": "锐利小倒角 / 精密切削高亮倒角 / 柔和圆角过渡 / 阶梯分层拼缝"
+        },
+        {
+          "id": "material.optical_desc",
+          "key": "optical_desc",
+          "label": "综合光学与材质描述",
+          "entity": "[M1] 核心材质本体",
+          "options": "完整中文材质复用描述"
+        },
+        {
+          "id": "material.notes",
+          "key": "notes",
+          "label": "补充工艺说明",
+          "entity": "[M1] 核心材质本体",
+          "options": "额外工艺或复用注意事项"
+        }
+      ]
+    },
+    {
+      "domain": "lighting",
+      "title": "11. 布光、自发光与色彩影调锁",
+      "fields": [
+        {
+          "id": "lighting.key_light",
+          "key": "key_light",
+          "label": "主光类型与方向",
+          "entity": "",
+          "options": "自然窗光 / 柔光箱 / 硬聚光；从左上方 ~45° 射入"
+        },
+        {
+          "id": "lighting.key_hardness",
+          "key": "key_hardness",
+          "label": "主光软硬质地",
+          "entity": "",
+          "options": "极柔和漫射 / 半柔定向光 / 锐利硬光"
+        },
+        {
+          "id": "lighting.fill_ratio",
+          "key": "fill_ratio",
+          "label": "辅光与明暗光比",
+          "entity": "",
+          "options": "柔和补光 1:2 / 自然立体 1:4 / 戏剧高反差 1:8"
+        },
+        {
+          "id": "lighting.rim_back",
+          "key": "rim_back",
+          "label": "轮廓光与逆光",
+          "entity": "",
+          "options": "无轮廓光 / 冷钢蓝顶面轮廓高光 / 暖色侧逆发丝光"
+        },
+        {
+          "id": "lighting.practicals",
+          "key": "practicals",
+          "label": "实景可见光源",
+          "entity": "",
+          "options": "无 / 窗外日光 / 台灯暖光 / 屏幕微光"
+        },
+        {
+          "id": "lighting.glow_sources",
+          "key": "glow_sources",
+          "label": "自发光元件与色相",
+          "entity": "",
+          "options": "底座缝隙强琥珀橙光 / 密集微光点阵 / 无自发光"
+        },
+        {
+          "id": "lighting.glow_falloff",
+          "key": "glow_falloff",
+          "label": "光晕扩散与衰减",
+          "entity": "",
+          "options": "紧贴缝隙快速衰减 / 柔和局部微辉光"
+        },
+        {
+          "id": "lighting.glow_reflection",
+          "key": "glow_reflection",
+          "label": "自发光周边反射",
+          "entity": "",
+          "options": "在周围暗金属倒角与台面形成细腻暖色反光"
+        },
+        {
+          "id": "lighting.shadows",
+          "key": "shadows",
+          "label": "阴影方向与软硬",
+          "entity": "",
+          "options": "向右下方投射柔和短影 / 浓重深暗接触压边影"
+        },
+        {
+          "id": "lighting.highlights",
+          "key": "highlights",
+          "label": "高光形态与落点",
+          "entity": "",
+          "options": "棱边细腻线状高光 / 曲面柔和大面积漫反射高光"
+        },
+        {
+          "id": "lighting.time_weather",
+          "key": "time_weather",
+          "label": "拍摄时段与色温",
+          "entity": "",
+          "options": "上午明亮日光 5500K / 午后暖阳 4200K / 暗调棚拍冷暖对比"
+        },
+        {
+          "id": "lighting.palette",
+          "key": "palette",
+          "label": "色板比例",
+          "entity": "",
+          "options": "主色 50% + 辅色 30% + 点缀色 10%-20%（含实测 Hex）"
+        },
+        {
+          "id": "lighting.tonal_key",
+          "key": "tonal_key",
+          "label": "影调与反差",
+          "entity": "",
+          "options": "高调明亮 / 中调均衡 / 低调深暗高对比"
+        },
+        {
+          "id": "lighting.saturation",
+          "key": "saturation",
+          "label": "饱和度与白平衡",
+          "entity": "",
+          "options": "克制自然低饱和 / 真实标准色彩 / 高对比冷暖分明"
+        }
+      ]
+    },
+    {
+      "domain": "finish",
+      "title": "12. 媒介质感、滤镜与红线约束锁",
+      "fields": [
+        {
+          "id": "finish.medium",
+          "key": "medium",
+          "label": "视觉媒介",
+          "entity": "",
+          "options": "真实商业生活方式摄影 / 纪实数码抓拍 / 棚拍微距产品摄影 / 写实级 Octane CGI"
+        },
+        {
+          "id": "finish.filter_preset",
+          "key": "filter_preset",
+          "label": "滤镜与色彩风格",
+          "entity": "",
+          "options": "无滤镜清透数码直出 / 冷中性工业抓拍 / 商业棚拍还原直出 / 富士清透青绿 / 柯达暖调胶片 / 电影青橙调 / 莫兰迪低饱和灰调 / 日系空气感"
+        },
+        {
+          "id": "finish.white_balance_cast",
+          "key": "white_balance_cast",
+          "label": "白平衡色偏",
+          "entity": "",
+          "options": "精准中性白（严禁偏黄复古） / 轻微偏冷青 / 荧光灯冷白 / 轻微偏暖金"
+        },
+        {
+          "id": "finish.shadow_tint",
+          "key": "shadow_tint",
+          "label": "暗部偏色",
+          "entity": "",
+          "options": "中性纯黑灰 / 偏冷青蓝 / 偏暖棕褐 / 偏绿胶片暗部"
+        },
+        {
+          "id": "finish.highlight_tint",
+          "key": "highlight_tint",
+          "label": "高光偏色",
+          "entity": "",
+          "options": "中性纯白 / 偏冷白 / 偏暖奶油黄 / 柔和米白"
+        },
+        {
+          "id": "finish.tone_curve",
+          "key": "tone_curve",
+          "label": "黑位与灰阶曲线",
+          "entity": "",
+          "options": "标准自然黑位 / 黑位微抬胶片雾感 / 暗部压实深沉 / 高光柔和滚落"
+        },
+        {
+          "id": "finish.texture",
+          "key": "texture",
+          "label": "颗粒与锐度",
+          "entity": "",
+          "options": "细腻自然胶片颗粒 / 极高微观锐度 / 真实材质纹理清晰"
+        },
+        {
+          "id": "finish.color_grading",
+          "key": "color_grading",
+          "label": "后期调色与禁滤镜说明",
+          "entity": "",
+          "options": "干净商业直出（严禁擅自加暖黄复古/电影暗调滤镜） / 暖调胶片质感 / 冷峻科技暗调"
+        },
+        {
+          "id": "finish.mood",
+          "key": "mood",
+          "label": "整体情绪氛围",
+          "entity": "",
+          "options": "松弛惬意 / 真实工作坊纪实 / 专业高效 / 高端精密科技 / 温暖治愈"
+        },
+        {
+          "id": "finish.avoid",
+          "key": "avoid",
+          "label": "防跑偏拦截清单",
+          "entity": "",
+          "options": "针对本图最易跑偏的错误滤镜、错误结构或错误物件"
+        },
+        {
+          "id": "finish.hard_rules",
+          "key": "hard_rules",
+          "label": "平台通用红线",
+          "entity": "",
+          "options": "严禁任何品牌文字、Logo、水印、白边留白区、圆角相框、海报边框、畸形手指或穿模"
+        }
+      ]
+    }
+  ]
+}
