@@ -95,6 +95,32 @@ class TestArtMDDictionary(unittest.TestCase):
         self.assertIn("包围盒约占画宽15%、画高15%", p_ov)
         self.assertIn("紧凑小主体", p_ov)
 
+    def test_area_pct_and_closeup_no_conflict(self) -> None:
+        closeup_md = """# 电商与产品 · 生图全要素动作操控单
+
+## 1. 画幅与构图锁
+- **画幅比例**：`无边框满幅超宽横幅画面，21:9 标准摄影比例`
+- **四边裁切总览**：`上边切断主体向上延伸部分，下边切到地面与碎屑`
+
+## 2. 镜头与光学锁
+- **景别**：`紧致特写，主体延伸部分出画`
+
+## 4. 物品本体与场景阵列锁
+### [O1] 核心主体 `{{product}}`
+- **落位与占比**：`{{product}} 实测主体面积约占画面 15%，视觉焦点位于 x77%、y68%`
+"""
+        compiled = artmd.compile_md_for_image_gen(
+            closeup_md,
+            mode="smart_swap",
+            product_desc_zh="折叠桌面灯",
+            aspect_label="21:9",
+            prompt_format="md",
+        )
+        self.assertNotIn("紧凑小主体", compiled)
+        self.assertNotIn("严禁将主体放大成近景特写", compiled)
+        self.assertNotIn("禁止生硬裁切主体", compiled)
+        self.assertIn("严格遵循下方特写景别与四边裁切关系", compiled)
+
 
 if __name__ == "__main__":
     unittest.main()

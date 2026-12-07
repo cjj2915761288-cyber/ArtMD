@@ -7,6 +7,7 @@ or flattening to pure-Chinese natural paragraphs) with automatic subject-scale i
 
 from __future__ import annotations
 
+import math
 import re
 from typing import Any
 
@@ -150,9 +151,14 @@ def infer_subject_scale(
             w_pct = max(6, min(85, int(round(float(mw.group(1))))))
             h_pct = max(6, min(85, int(round(float(mh.group(1))))))
         else:
-            m_any = re.search(r"占画[面宽]\s*约?\s*(\d{1,2})\s*%", txt)
-            if m_any:
-                w_pct = h_pct = max(6, min(85, int(m_any.group(1))))
+            m_area = re.search(r"(?:面积\s*(?:约\s*)?占画[面框]|占画面)\s*约?\s*(\d{1,2}(?:\.\d+)?)\s*%", txt)
+            m_width = re.search(r"占画宽\s*约?\s*(\d{1,2}(?:\.\d+)?)\s*%", txt)
+            if m_width:
+                w_pct = h_pct = max(6, min(85, int(round(float(m_width.group(1))))))
+            elif m_area:
+                area_val = max(1.0, min(90.0, float(m_area.group(1))))
+                side = int(round(math.sqrt(area_val / 100.0) * 100.0))
+                w_pct = h_pct = max(10, min(85, side))
         if not w_pct and isinstance(telemetry, dict) and telemetry.get("ok"):
             fb = (telemetry.get("composition") or {}).get("focal_bbox") or {}
             if fb.get("w") and fb.get("h"):
@@ -163,6 +169,9 @@ def infer_subject_scale(
         return 0, 0, ""
 
     ref_p = max(w_pct, h_pct)
+    if (not ov or ov == "auto") and ref_p <= 40:
+        if re.search(r"景别\*\*[:：]\s*`?[^`\n]*(?:特写|微距|近距)", str(tpl or "")):
+            return 0, 0, ""
     frac = _pct_to_fraction_zh(ref_p)
     if ref_p <= 14:
         phrase = f"微缩小巧主体（宽仅约占整张画面的{w_pct}%、高约{h_pct}%，{frac}，体量极小、四周保留大片空旷环境留白，严禁放大主体或拉近镜头）"
@@ -441,7 +450,11 @@ def compile_md_for_image_gen(
     if aspect_label:
         _ar_orient = _ASPECT_ORIENT_ZH.get(str(aspect_label).strip(), "")
         _ar_desc = f"{aspect_label} {_ar_orient}".strip()
-        parts.append(f"画幅比例严格按 {_ar_desc}标准摄影构图输出（严禁输出其他长宽比），保持人物头部与核心主体完整入画、边缘自然留有呼吸空间，禁止生硬裁切主体。")
+        _intentional_crop = bool(re.search(r"(?:紧致特写|极近特写|微距|延伸(?:部分)?出画|切断主体|裁切主体)", raw))
+        if _intentional_crop:
+            parts.append(f"画幅比例严格按 {_ar_desc}标准摄影构图输出（严禁输出其他长宽比），严格遵循下方特写景别与四边裁切关系。")
+        else:
+            parts.append(f"画幅比例严格按 {_ar_desc}标准摄影构图输出（严禁输出其他长宽比），保持人物头部与核心主体完整入画、边缘自然留有呼吸空间，禁止生硬裁切主体。")
     parts.append(header)
     if body.strip():
         parts.append(body.strip())
