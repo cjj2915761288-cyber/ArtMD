@@ -6,6 +6,30 @@
 
 ---
 
+## 实测效果对比（Showcase）
+
+> 以下展示图**全部由同一份 `.art.md` 操控单经 `artmd.compiler` 纯代码编译后直接生成**——只切换编译模式（`scene_only` / `smart_swap`）或替换 `{{product}}`，构图、机位、前景道具、光影色温与主体体量比例保持高度锁定。
+
+### 1. 现代音乐书桌横幅：纯空场景 vs 跨品类换品（同规格 3 连出图）
+
+| `mode="scene_only"`（自动摘除 `[O1]`） | `smart_swap` → 陶木桌面花器 | `smart_swap` → 木拱桌面沙漏 |
+| :---: | :---: | :---: |
+| ![纯空场景](assets/showcase/desk_01_scene_only.jpg) | ![陶木桌面花器](assets/showcase/desk_02_ceramic_vase.jpg) | ![木拱桌面沙漏](assets/showcase/desk_03_hourglass.jpg) |
+
+### 2. 高山雨雾露营冷调：水珠材质与冷青影调锁定（同规格 3 连出图）
+
+| `mode="scene_only"`（纯空场景） | `smart_swap` → 钛制户外手冲壶 | `smart_swap` → 钛制方形茶叶罐 |
+| :---: | :---: | :---: |
+| ![露营空场景](assets/showcase/camp_01_scene_only.jpg) | ![钛制户外手冲壶](assets/showcase/camp_02_titanium_kettle.jpg) | ![钛制方形茶叶罐](assets/showcase/camp_03_tea_canister.jpg) |
+
+### 3. 复古暖光书桌：微缩小主体占比锁（约 12%，严防模型擅自放大成特写）
+
+| `smart_swap` → 复古黄铜桌面时钟 | `smart_swap` → 复古陶瓷桌面扩香器 |
+| :---: | :---: |
+| ![复古黄铜桌面时钟](assets/showcase/study_01_brass_clock.jpg) | ![复古陶瓷桌面扩香器](assets/showcase/study_02_ceramic_diffuser.jpg) |
+
+---
+
 ## 为什么做 ArtMD？
 
 当前图像生成工作流普遍面临三个工程痛点：
