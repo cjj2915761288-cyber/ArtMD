@@ -6,6 +6,20 @@
 
 ---
 
+## 为什么 ArtMD 的 Markdown 结构最强？（模块化分域操控）
+
+传统提示词是一整段密密麻麻的文字墙，JSON Schema 又是层层花括号；而 **ArtMD 按固定 1→12 视觉域拆分**，天生适合渲染为**可折叠、可单域独立复制、可跨图自由拼装的模块化操控面板**：
+
+| 折叠总览：12 大独立可复制视觉域 | 展开单域：一行一原子参数 + `{{product}}` 占位锚点 |
+| :---: | :---: |
+| ![ArtMD 模块化 12 视觉域操控面板](assets/showcase/artmd_modular_ui.jpg) | ![ArtMD 展开单域与占位锚点](assets/showcase/artmd_modular_expanded.jpg) |
+
+- **单域独立复用**：只想要图 A 的 **`11. 布光、自发光与色彩影调锁`** + 图 B 的 **`2. 镜头与光学锁`**？直接点击对应域右侧「复制」自由拼装，像搭积木一样组合视觉参数；
+- **局部修改零漂移**：想改动作只展开 **`5. 人物全身与手部动作锁`**，想调色只展开 **`12. 媒介质感、滤镜与红线约束锁`**，绝不误伤其他维度；
+- **双格式一键切换**：编辑审阅用结构化 `MD`（`复制 MD`），兼容旧工具或纯文本输入框时一键编译为无符号自然段（`复制普通`）。
+
+---
+
 ## 实测效果对比（Showcase）
 
 > 以下展示图**全部由同一份 `.art.md` 操控单经 `artmd.compiler` 纯代码编译后直接生成**——只切换编译模式（`scene_only` / `smart_swap`）或替换 `{{product}}`，构图、机位、前景道具、光影色温与主体体量比例保持高度锁定。
@@ -16,13 +30,7 @@
 | :---: | :---: | :---: |
 | ![纯空场景](assets/showcase/desk_01_scene_only.jpg) | ![陶木桌面花器](assets/showcase/desk_02_ceramic_vase.jpg) | ![木拱桌面沙漏](assets/showcase/desk_03_hourglass.jpg) |
 
-### 2. 高山雨雾露营冷调：水珠材质与冷青影调锁定（同规格 3 连出图）
-
-| `mode="scene_only"`（纯空场景） | `smart_swap` → 钛制户外手冲壶 | `smart_swap` → 钛制方形茶叶罐 |
-| :---: | :---: | :---: |
-| ![露营空场景](assets/showcase/camp_01_scene_only.jpg) | ![钛制户外手冲壶](assets/showcase/camp_02_titanium_kettle.jpg) | ![钛制方形茶叶罐](assets/showcase/camp_03_tea_canister.jpg) |
-
-### 3. 复古暖光书桌：微缩小主体占比锁（约 12%，严防模型擅自放大成特写）
+### 2. 复古暖光书桌：微缩小主体占比锁（约 12%，严防模型擅自放大成特写）
 
 | `smart_swap` → 复古黄铜桌面时钟 | `smart_swap` → 复古陶瓷桌面扩香器 |
 | :---: | :---: |
