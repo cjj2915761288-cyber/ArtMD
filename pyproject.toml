@@ -24,11 +24,6 @@ classifiers = [
   "Topic :: Multimedia :: Graphics",
 ]
 
-[project.urls]
-Homepage = "https://cgcontrol.cn/"
-Documentation = "https://cgcontrol.cn/prompts"
-Repository = "https://github.com/cjj2915761288-cyber/ArtMD"
-
 [project.scripts]
 artmd = "artmd.cli:main"
 
