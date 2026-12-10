@@ -1,8 +1,10 @@
 # ArtMD — Visual Prompt Dictionary & Control Specification (v1.0)
 
-> **ArtMD (Art Markdown)** 是一套面向商业摄影、电商换品、PBR 材质复用与数字人像生成的**结构化视觉提示词词典与编译协议**。
->
-> **核心理念**：用一份人类可读、可逐行微调的 **12 视觉域 · 142 原子词条** Markdown 操控单替代杂乱的自然语言长段与深层嵌套 JSON，再通过确定性编译器输出无符号干扰、带主体体量比例锁的高精度生图提示词。
+> 在线体验与实测模板库：[Art词库 (cgcontrol.cn/prompts)](https://cgcontrol.cn/prompts) · 协议规范：[SPEC.md](SPEC.md) · 外部接入指南：[INTEGRATION.md](INTEGRATION.md)
+
+**ArtMD (Art Markdown)** 是一套面向商业摄影、电商换品、PBR 材质复用与数字人像生成的**结构化视觉提示词词典与编译协议**。
+
+**核心理念**：用一份人类可读、可逐行微调的 **12 视觉域 · 142 原子词条** Markdown 操控单替代杂乱的自然语言长段与深层嵌套 JSON，再通过确定性编译器输出无符号干扰、带主体体量比例锁的高精度生图提示词。
 
 ---
 
